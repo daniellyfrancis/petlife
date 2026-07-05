@@ -1,0 +1,44 @@
+<h1>PetLife 🐾</h1>
+
+<h2>Meus pets</h2>
+
+<p>Total: {{ pets().length }}</p>
+
+@for (pet of pets(); track pet.id) {
+
+  <div>
+
+    <h3>🐶 {{ pet.name }}</h3>
+
+    <p>
+      Espécie: {{ pet.species }}
+    </p>
+
+    <p>
+      Raça: {{ pet.breed }}
+    </p>
+
+    <p>
+      Sexo: {{ pet.sex }}
+    </p>
+
+    <p>
+      Cor: {{ pet.color }}
+    </p>
+
+    <p>
+      Pelagem: {{ pet.coatType }}
+    </p>
+
+    <p>
+      Peso: {{ pet.weight }} kg
+    </p>
+
+    <p>
+      Nascimento: {{ pet.birthDate }}
+    </p>
+
+  </div>
+
+}
+
