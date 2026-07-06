@@ -1,0 +1,324 @@
+
+.page {
+
+max-width:900px;
+
+margin:auto;
+
+padding:40px;
+
+font-family:
+Arial,
+sans-serif;
+
+background:#faf8f3;
+
+min-height:100vh;
+
+}
+
+
+
+header {
+
+margin-bottom:40px;
+
+
+h1 {
+
+font-size:46px;
+
+color:#315c3b;
+
+margin-bottom:5px;
+
+}
+
+
+p {
+
+color:#666;
+
+}
+
+
+}
+
+
+
+.pet-card,
+.event-card,
+.form-card {
+
+background:white;
+
+border-radius:24px;
+
+padding:25px;
+
+margin:20px 0;
+
+box-shadow:
+0 10px 25px rgba(0,0,0,.08);
+
+}
+
+
+
+.pet-card {
+
+display:flex;
+
+gap:25px;
+
+align-items:center;
+
+}
+
+
+
+.avatar {
+
+  width:120px;
+  
+  height:120px;
+  
+  border-radius:50%;
+  
+  overflow:hidden;
+  
+  background:#dfeadb;
+  
+  display:flex;
+  
+  align-items:center;
+  
+  justify-content:center;
+  
+  }
+  
+  
+  
+  .avatar img {
+  
+  width:100%;
+  
+  height:100%;
+  
+  object-fit:cover;
+  
+  }
+
+
+
+.breed {
+
+color:#666;
+
+}
+
+
+
+.info {
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:12px;
+
+margin-top:15px;
+
+
+span {
+
+background:#f4f4f4;
+
+padding:12px;
+
+border-radius:15px;
+
+}
+
+}
+
+
+
+.form-card {
+
+display:flex;
+
+flex-direction:column;
+
+gap:15px;
+
+}
+
+
+
+input {
+
+padding:15px;
+
+border-radius:14px;
+
+border:1px solid #ddd;
+
+font-size:15px;
+
+}
+
+
+
+.event-types {
+
+display:grid;
+
+grid-template-columns:repeat(4,1fr);
+
+gap:12px;
+
+}
+
+
+
+.type-card {
+
+background:#f7f7f7;
+
+border:2px solid transparent;
+
+border-radius:18px;
+
+padding:15px;
+
+cursor:pointer;
+
+
+display:flex;
+
+flex-direction:column;
+
+align-items:center;
+
+gap:8px;
+
+
+span {
+
+font-size:30px;
+
+}
+
+
+}
+
+
+
+.type-card.selected {
+
+background:#dfeadb;
+
+border-color:#315c3b;
+
+}
+
+
+
+.save-button {
+
+padding:15px;
+
+border:0;
+
+border-radius:20px;
+
+background:#315c3b;
+
+color:white;
+
+font-size:16px;
+
+cursor:pointer;
+
+}
+
+
+
+.event-card {
+
+display:flex;
+
+gap:20px;
+
+align-items:center;
+
+}
+
+
+
+.icon {
+
+width:60px;
+
+height:60px;
+
+border-radius:50%;
+
+background:#dfeadb;
+
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+
+font-size:32px;
+
+}
+
+
+
+.delete-button {
+
+margin-left:auto;
+
+border:0;
+
+background:#f3eeee;
+
+border-radius:50%;
+
+width:45px;
+
+height:45px;
+
+cursor:pointer;
+
+font-size:20px;
+
+}
+
+
+
+.delete-button:hover {
+
+background:#ffdada;
+
+}
+
+
+
+.event-types {
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit, minmax(100px,1fr));
+
+gap:12px;
+
+}
+

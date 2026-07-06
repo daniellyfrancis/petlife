@@ -4,16 +4,43 @@ import { Observable } from 'rxjs';
 
 import { Pet } from '../models/pet';
 
+
 @Injectable({
   providedIn: 'root'
 })
 export class PetService {
 
+
   private apiUrl = 'http://localhost:8080/pets';
 
-  constructor(private http: HttpClient) {}
+
+  constructor(
+    private http: HttpClient
+  ) {}
+
+
 
   findAll(): Observable<Pet[]> {
-    return this.http.get<Pet[]>(this.apiUrl);
+
+    return this.http.get<Pet[]>(
+      this.apiUrl
+    );
+
   }
+
+
+
+  update(
+    id:number,
+    pet:Pet
+  ): Observable<Pet> {
+
+    return this.http.put<Pet>(
+      `${this.apiUrl}/${id}`,
+      pet
+    );
+
+  }
+
+
 }

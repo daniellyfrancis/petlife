@@ -1,44 +1,339 @@
-<h1>PetLife 🐾</h1>
+<div class="page">
 
-<h2>Meus pets</h2>
 
-<p>Total: {{ pets().length }}</p>
+<header>
 
-@for (pet of pets(); track pet.id) {
+<h1>🐾 PetLife</h1>
 
-  <div>
+<p>A história do seu pet em um só lugar</p>
 
-    <h3>🐶 {{ pet.name }}</h3>
+</header>
 
-    <p>
-      Espécie: {{ pet.species }}
-    </p>
 
-    <p>
-      Raça: {{ pet.breed }}
-    </p>
 
-    <p>
-      Sexo: {{ pet.sex }}
-    </p>
 
-    <p>
-      Cor: {{ pet.color }}
-    </p>
+<section>
 
-    <p>
-      Pelagem: {{ pet.coatType }}
-    </p>
 
-    <p>
-      Peso: {{ pet.weight }} kg
-    </p>
+<h2>Meu pet</h2>
 
-    <p>
-      Nascimento: {{ pet.birthDate }}
-    </p>
 
-  </div>
+
+@for (pet of pets(); track pet.id){
+
+
+<div class="pet-card">
+
+
+
+<div class="avatar">
+
+<img
+src="/images/milo-avatar.png"
+alt="Milo"
+/>
+
+</div>
+
+
+
+
+<div>
+
+
+<h2>{{pet.name}}</h2>
+
+
+
+<p class="breed">
+
+{{pet.breed}} • {{pet.sex}}
+
+</p>
+
+
+
+<div class="info">
+
+
+<span>🎨 {{pet.color}}</span>
+
+
+<span>🐕 {{pet.coatType}}</span>
+
+
+<span>⚖️ {{pet.weight}} kg</span>
+
+
+<span>🎂 {{pet.birthDate}}</span>
+
+
+
+</div>
+
+
+
+<br>
+
+
+
+<button
+class="edit-button"
+(click)="editarPet(pet)"
+>
+
+✏️ Editar perfil
+
+</button>
+
+
+
+</div>
+
+
+
+</div>
+
 
 }
 
+
+
+</section>
+
+
+
+
+
+@if(editando){
+
+
+<section class="form-card">
+
+
+
+<h2>Editar Milo</h2>
+
+
+
+<input
+[(ngModel)]="petEdit.name"
+/>
+
+
+<input
+type="number"
+[(ngModel)]="petEdit.weight"
+/>
+
+
+<input
+[(ngModel)]="petEdit.color"
+/>
+
+
+<input
+[(ngModel)]="petEdit.coatType"
+/>
+
+
+
+<button
+class="save-button"
+(click)="salvarPet()"
+>
+
+Salvar alterações
+
+</button>
+
+
+
+</section>
+
+
+}
+
+
+
+
+
+<section class="form-card">
+
+
+<h2>Adicionar momento</h2>
+
+
+<input
+placeholder="Título"
+[(ngModel)]="novoEvento.title"
+/>
+
+
+
+<input
+placeholder="Descrição"
+[(ngModel)]="novoEvento.description"
+/>
+
+
+
+
+<h3>Tipo de momento</h3>
+
+
+
+<div class="event-types">
+
+
+@for(tipo of tiposEvento; track tipo.label){
+
+
+
+<button
+
+type="button"
+
+class="type-card"
+
+[class.selected]="novoEvento.type.includes(tipo.label)"
+
+(click)="selecionarTipo(tipo)"
+
+>
+
+
+<span>{{tipo.icon}}</span>
+
+
+{{tipo.label}}
+
+
+
+</button>
+
+
+}
+
+
+
+</div>
+
+
+
+
+
+<input
+
+type="date"
+
+[(ngModel)]="novoEvento.eventDate"
+
+/>
+
+
+
+
+<button
+
+class="save-button"
+
+(click)="salvarEvento()"
+
+>
+
+Adicionar à linha do tempo
+
+</button>
+
+
+
+
+</section>
+
+
+
+
+
+
+<section>
+
+
+<h2>Linha do tempo</h2>
+
+
+
+
+@for(event of events(); track event.id){
+
+
+
+<div class="event-card">
+
+
+
+<div class="icon">
+
+
+{{event.type.split(' ')[0]}}
+
+
+</div>
+
+
+
+
+<div>
+
+
+<h3>{{event.title}}</h3>
+
+
+<p>{{event.description}}</p>
+
+
+<small>{{event.type}}</small>
+
+
+<br>
+
+
+<small>
+
+📅 {{event.eventDate}}
+
+</small>
+
+
+
+</div>
+
+
+
+
+<button
+
+class="delete-button"
+
+(click)="excluirEvento(event.id)"
+
+>
+
+🗑️
+
+</button>
+
+
+
+</div>
+
+
+}
+
+
+
+</section>
+
+
+
+</div>

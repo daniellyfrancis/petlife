@@ -4,16 +4,50 @@ import { Observable } from 'rxjs';
 
 import { PetEvent } from '../models/pet-event';
 
+
 @Injectable({
   providedIn: 'root'
 })
 export class PetEventService {
 
+
   private apiUrl = 'http://localhost:8080/events';
 
-  constructor(private http: HttpClient) {}
+
+  constructor(
+    private http: HttpClient
+  ) {}
+
+
 
   findAll(): Observable<PetEvent[]> {
-    return this.http.get<PetEvent[]>(this.apiUrl);
+
+    return this.http.get<PetEvent[]>(
+      this.apiUrl
+    );
+
   }
+
+
+
+  create(event:any): Observable<PetEvent> {
+
+    return this.http.post<PetEvent>(
+      this.apiUrl,
+      event
+    );
+
+  }
+
+
+
+  delete(id:number): Observable<void> {
+
+    return this.http.delete<void>(
+      `${this.apiUrl}/${id}`
+    );
+
+  }
+
+
 }
