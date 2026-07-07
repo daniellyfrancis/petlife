@@ -11,7 +11,7 @@ import { Pet } from '../models/pet';
 export class PetService {
 
 
-  private apiUrl = 'http://localhost:8080/pets';
+  private apiUrl = 'https://petlife-jgcx.onrender.com/pets';;
 
 
   constructor(

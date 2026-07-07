@@ -11,7 +11,7 @@ import { PetEvent } from '../models/pet-event';
 export class PetEventService {
 
 
-  private apiUrl = 'http://localhost:8080/events';
+  private apiUrl = 'https://petlife-jgcx.onrender.com/events';
 
 
   constructor(
